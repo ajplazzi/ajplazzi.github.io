@@ -38,6 +38,7 @@ nav .links a[aria-current=page]{color:var(--acc);border-bottom-color:var(--acc)}
 .sec h2::after{content:"";display:block;width:48px;height:3px;background:var(--acc);margin-top:14px}
 .sec .lead{color:var(--mute);font-size:15px;margin:14px 0 0}
 @media(max-width:768px){.sec .wrap{grid-template-columns:1fr}}
+.sec.full .wrap{grid-template-columns:1fr;gap:28px}
 
 /* About (home) */
 .about{background:var(--lav);padding-block:clamp(40px,6vw,80px)}
