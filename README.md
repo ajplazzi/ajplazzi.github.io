@@ -1,6 +1,6 @@
 # Alberto Plazzi – academic website
 
-Static site (plain HTML + one CSS file) served by GitHub Pages at https://ajplazzi.github.io.
+Static site in the style of the Hugo "Academic" theme (plain HTML + one CSS file, no build step) served by GitHub Pages at https://ajplazzi.github.io.
 
 | Page | File |
 |---|---|
@@ -11,6 +11,6 @@ Static site (plain HTML + one CSS file) served by GitHub Pages at https://ajplaz
 | CV | `cv.html` |
 | Colors and layout | `assets/style.css` |
 
-To add a publication or working paper, copy an existing `<article class="pub">` block in the right file and edit it. Contact details and the top menu are repeated at the top and bottom of each page.
+To add a publication or working paper, copy an existing `<article class="pub">` block in the right file and edit it (the home page repeats the three most recent ones). Contact details and the top menu are repeated at the top and bottom of each page.
 
-To use your own photo, add it as `assets/photo.jpg` and change the `<img src=...>` in `index.html`.
+To use your own photo, add it as `assets/photo.jpg` and change the `<img src=...>` inside `<div class="avatar">` in `index.html`.
