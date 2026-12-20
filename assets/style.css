@@ -1,0 +1,91 @@
+/* Alberto Plazzi – academic website
+   Palette: white bar, light lilac header, blue-violet headings and links. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff;
+  --ink:#212121;
+  --mute:#5f5f6b;
+  --lav:#e9e7f2;      /* light lilac header */
+  --band2:#f4f3f9;    /* soft lilac band */
+  --acc:#2b2392;      /* blue-violet headings and links */
+  --deep:#25207a;     /* footer */
+  --line:#d9d6e6;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2{color:var(--acc);font-weight:800;line-height:1.1;font-stretch:112%}
+h2{font-size:clamp(26px,3vw,34px);margin:0 0 20px}
+h3{margin:0 0 8px;font-size:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+/* Top navigation (white bar) */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px;flex-wrap:wrap}
+nav .name{font-weight:600;letter-spacing:.08em;margin-right:auto;font-size:19px;color:var(--ink);text-decoration:none}
+nav .links{display:flex;gap:4px;overflow-x:auto}
+nav .links a{flex:none;text-decoration:none;color:var(--ink);padding:10px;border-radius:6px;font-size:15px}
+nav .links a:hover,nav .links a:focus-visible{background:var(--lav);outline:none}
+nav .links a[aria-current=page]{color:var(--acc);font-weight:700;box-shadow:inset 0 -2px 0 var(--acc);border-radius:0}
+
+/* Lilac header */
+header{background:var(--lav)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,64px);align-items:center}
+header h1{font-size:clamp(38px,6vw,64px);line-height:1.02;font-stretch:118%;margin:0 0 14px}
+header p.role{font-size:clamp(18px,2vw,21px);margin:0 0 6px}
+header p.sub{color:var(--mute);margin:0 0 26px;max-width:60ch}
+header.page h1{font-size:clamp(32px,4.5vw,48px);margin:0}
+header.page p{color:var(--mute);margin:10px 0 0;max-width:70ch}
+.photo{position:relative;overflow:hidden;width:clamp(150px,22vw,240px);aspect-ratio:4/5;border-radius:14px;box-shadow:0 20px 40px #00000030;background:var(--acc);display:grid;place-items:center}
+.photo span{color:#ffffffcc;font-weight:800;font-size:54px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:640px){header .wrap{grid-template-columns:1fr}.photo{order:-1;width:130px}}
+
+/* Buttons */
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btns a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--acc);color:var(--acc);text-decoration:none;font-weight:600}
+.btns a.main{background:var(--acc);color:#fff}
+.btns a:hover,.btns a:focus-visible{background:var(--acc);color:#fff;outline:none}
+
+/* News */
+.news{background:var(--band2)}
+.news ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.news li{border-top:3px solid var(--acc);padding-top:10px}
+.news small{color:var(--mute);display:block;font-size:14px}
+
+/* Research themes */
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
+.themes div{background:var(--bg);padding:20px;font-weight:700;font-size:19px}
+
+/* Publications and working papers: two columns */
+.pub{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:4px 18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.pub:first-of-type{border-top:1px solid var(--line)}
+.pub .y{font-weight:800;font-size:21px;line-height:1.25;font-stretch:112%;color:var(--acc)}
+.pub .y.d{font-size:15px;font-weight:600;color:var(--mute)}
+.pub .t{font-weight:600;font-size:17.5px}
+.pub .c{color:var(--mute);font-size:15px}
+.pub .c i{color:var(--ink)}
+.pub .cf{font-size:15px;margin-top:4px;max-width:80ch}
+.pub .cf b{font-weight:600}
+.pub .k{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-top:6px}
+.pub .k a{font-weight:600}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--acc);color:#fff;margin-left:6px;vertical-align:2px}
+.tag.g{background:var(--mute)}
+.status{font-size:14.5px;color:var(--ink);margin-top:2px}
+@media(max-width:560px){.pub{grid-template-columns:1fr}}
+
+/* Generic two columns */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,4vw,56px)}
+.two ul,.plain{margin:0;padding-left:1.1em}
+.two li,.plain li{margin-bottom:4px}
+.more{margin-top:28px}
+.alt{background:var(--band2)}
+
+/* Footer */
+footer{background:var(--deep);color:#fff}
+footer h2{color:#fff}
+footer a{color:#fff}
+footer p{margin:0 0 6px}
